@@ -9,7 +9,7 @@
 
 This repository contains the official production website for **Akrynix Labs**.
 
-Akrynix Labs is a **technology and systems engineering lab** focused on designing, building, and operating modern digital systems across web platforms, mobile systems, cloud infrastructure, and long‑term operations.
+Akrynix Labs is a **technology and systems engineering lab** focused on designing, building, and operating modern digital systems across web platforms, cloud infrastructure, and long‑term operations.
 
 This site is intentionally designed to:
 
@@ -212,7 +212,7 @@ Supported:
 Professional domain email supported:
 
 ```
-akrynixlabs@gmail.com
+contact@akrynixlabs.com
 ```
 
 Providers supported:

@@ -14,7 +14,7 @@ export const metadata = {
     template: "%s · Akrynix Labs",
   },
   description: "Akrynix Labs is a technology and systems engineering lab\
-   designing scalable, reliable digital systems across web, mobile, and cloud.",
+   designing scalable, reliable digital systems across web, and cloud.",
   icons: {
     icon: "/favicon.png",
   },

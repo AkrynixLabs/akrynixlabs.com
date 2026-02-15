@@ -46,8 +46,8 @@ export default function About() {
           </h1>
 
           <p className="mt-6 text-lg text-neutral-600">
-            Akrynix Labs operates as a systems partner—designing, building, and improving
-            digital systems across web, mobile, and cloud. We prioritize reliability, maintainability,
+            Akrynix Labs operates as a systems partner designing, building, and improving
+            digital systems across web, and cloud. We prioritize reliability, maintainability,
             and engineering outcomes that hold up over time.
           </p>
 

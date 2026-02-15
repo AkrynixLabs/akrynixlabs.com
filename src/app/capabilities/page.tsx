@@ -13,7 +13,7 @@ import BulletList from "@/components/ui/BulletList";
 export const metadata: Metadata = {
   title: "Capabilities",
   description:
-    "Explore Akrynix Labs’ engineering capabilities across web platforms, mobile systems, cloud infrastructure, DevOps, and systems architecture.",
+    "Explore Akrynix Labs’ engineering capabilities across web platforms, cloud infrastructure, DevOps, and systems architecture.",
 };
 
 const capabilityAreas = [
@@ -53,18 +53,18 @@ const capabilityAreas = [
     ],
     tag: "Cloud",
   },
-  {
-    title: "Mobile Systems",
-    desc:
-      "Cross-platform mobile experiences designed for usability and clean integration with your backend systems.",
-    bullets: [
-      "Cross-platform strategy and architecture guidance",
-      "API-first mobile integration patterns",
-      "Performance, offline-first considerations",
-      "Release readiness and QA discipline",
-    ],
-    tag: "Mobile",
-  },
+  // {
+  //   title: "AI Integration",
+  //   desc:
+  //     "Intelligent systems, and AI-powered features built with scalability, security, and reliability at the core.",
+  //   bullets: [
+  //     "AI/ML model integration into existing systems",
+  //     "API-driven AI services and automation pipelines",
+  //     "Scalable inference and data processing architectures",
+  //     "Ethical AI, monitoring, and lifecycle governance",
+  //   ],
+  //   tag: "AI",
+  // },
   {
     title: "Operational Systems",
     desc:
@@ -80,7 +80,7 @@ const capabilityAreas = [
   {
     title: "Technical Consulting",
     desc:
-      "High-signal guidance to help teams move faster with fewer mistakes—architecture, code quality, and delivery strategy.",
+      "High-signal guidance to help teams move faster with fewer mistakes, architecture, code quality, and delivery strategy.",
     bullets: [
       "Engineering roadmap and implementation planning",
       "Codebase review + improvement plan",
@@ -125,7 +125,7 @@ export default function Capabilities() {
           </h1>
 
           <p className="mt-6 text-lg text-neutral-600">
-            Akrynix Labs operates as a systems partner—designing, building, and
+            Akrynix Labs operates as a systems partner designing, building, and
             improving digital systems that stay maintainable as they grow.
           </p>
 
@@ -152,7 +152,7 @@ export default function Capabilities() {
         <div className="max-w-3xl">
           <h2 className="text-2xl font-semibold tracking-tight">Capability areas</h2>
           <p className="mt-3 text-neutral-600">
-            We combine engineering execution with operational thinking—so the system
+            We combine engineering execution with operational thinking so the system
             works in production, not just in development.
           </p>
         </div>

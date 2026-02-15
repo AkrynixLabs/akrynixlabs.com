@@ -14,16 +14,19 @@ export default function Home() {
       {/* Hero (muted surface) */}
       <Section tone="muted">
         <div className="max-w-3xl">
-          <Badge>Web • Mobile • Cloud • Systems</Badge>
+          <Badge>Web • Cloud • Systems</Badge>
 
           <h1 className="mt-6 text-4xl font-semibold tracking-tight md:text-6xl">
             Technology & Systems Engineering Lab
           </h1>
 
           <p className="mt-6 text-lg text-neutral-600">
-            Akrynix Labs designs and operates modern digital systems across web,
-            mobile, cloud, and infrastructure — with a focus on long-term
-            reliability and scale.
+            Akrynix Labs is a technology and systems 
+            engineering lab focused on designing, building, 
+            and operating modern digital systems across web 
+            platforms, mobile systems, cloud infrastructure, 
+            AI integration, and long-term operations with a 
+            focus on systems-first thinking and architectural clarity.
           </p>
 
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
@@ -49,7 +52,7 @@ export default function Home() {
         <div className="max-w-3xl">
           <h2 className="text-2xl font-semibold tracking-tight">Capabilities</h2>
           <p className="mt-3 text-neutral-600">
-            We engineer systems that are easy to evolve, observe, and operate —
+            We engineer systems that are easy to evolve, observe, and operate
             not just build-and-abandon projects.
           </p>
         </div>
