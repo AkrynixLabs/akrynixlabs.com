@@ -113,7 +113,7 @@ export default function Approach() {
             Want a system review?
           </h2>
           <p className="mt-3 max-w-2xl text-neutral-600">
-            We can review architecture, code quality, deployments, and reliability risks—and provide a clear improvement plan.
+            We can review architecture, code quality, deployments, and reliability risks and provide a clear improvement plan.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">

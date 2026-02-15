@@ -33,8 +33,8 @@ export default function Contact() {
             <ContactCard
               title="Email"
               desc="Best for project discussions and detailed requirements."
-              value="akrynixlabs@gmail.com"
-              href="mailto:akrynixlabs@gmail.com"
+              value="contact@akrynixlabs.com"
+              href="mailto:contact@akrynixlabs.com"
             />
 
             <ContactCard
@@ -115,9 +115,9 @@ export default function Contact() {
                     Or email:{" "}
                     <a
                       className="font-medium text-neutral-900 hover:text-neutral-700 transition"
-                      href="mailto:akrynixlabs@gmail.com"
+                      href="mailto:contact@akrynixlabs.com"
                     >
-                      akrynixlabs@gmail.com
+                      contact@akrynixlabs.com
                     </a>
                   </p>
                 </div>
@@ -141,7 +141,7 @@ export default function Contact() {
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a
-                href="mailto:akrynixlabs@gmail.com?subject=Akrynix%20Labs%20Inquiry"
+                href="mailto:contact@akrynixlabs.com?subject=Akrynix%20Labs%20Inquiry"
                 className="inline-flex items-center justify-center rounded-xl bg-neutral-900 px-5 py-3 text-sm font-medium text-white hover:bg-neutral-800 transition"
               >
                 Email Akrynix Labs

@@ -15,8 +15,8 @@ export default function Footer() {
               A technology and systems engineering lab building reliable, scalable, long-lived digital systems.
             </p>
             <p className="mt-4 text-sm text-neutral-600">
-              <a className="hover:text-neutral-900 transition" href="mailto:akrynixlabs@gmail.com">
-                akrynixlabs@gmail.com
+              <a className="hover:text-neutral-900 transition" href="mailto:contact@akrynixlabs.com">
+                contact@akrynixlabs.com
               </a>
             </p>
           </div>
@@ -46,7 +46,7 @@ export default function Footer() {
               <Link className="hover:text-neutral-900 transition" href="/contact">
                 Contact
               </Link>
-              <a className="hover:text-neutral-900 transition" href="mailto:akrynixlabs@gmail.com">
+              <a className="hover:text-neutral-900 transition" href="mailto:contact@akrynixlabs.com">
                 Email
               </a>
               <a className="hover:text-neutral-900 transition" href="https://www.linkedin.com/company/akrynixlabs" target="_blank" rel="noopener noreferrer">

@@ -39,9 +39,11 @@ export default function Navigation() {
           className="flex items-center gap-2"
           onClick={() => setOpen(false)}
         >
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-neutral-900 text-sm font-semibold text-white">
-            A
-          </span>
+          <img 
+            src="/favicon.ico"
+            alt="Akrynix Labs Logo"
+            className="rounded-full object-cover"
+          />
           <span className="text-sm font-semibold tracking-tight text-neutral-900">
             Akrynix Labs
           </span>
