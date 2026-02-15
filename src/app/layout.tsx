@@ -16,7 +16,11 @@ export const metadata = {
   description: "Akrynix Labs is a technology and systems engineering lab\
    designing scalable, reliable digital systems across web, and cloud.",
   icons: {
-    icon: "/favicon.png",
+    icon: [
+      { url: "/favicon.ico" },
+      { url: "logo.png", type: "image/png" },
+    ],
+    apple: "/apple-touch-icon.png",
   },
   openGraph: {
     title: "Akrynix Labs",
