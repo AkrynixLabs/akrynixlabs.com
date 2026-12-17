@@ -17,8 +17,8 @@ export const metadata = {
     default: "Akrynix Labs",
     template: "%s · Akrynix Labs",
   },
-  description: "Akrynix Labs is a technology and systems engineering lab\
-   designing scalable, reliable digital systems across web, and cloud.",
+  description:
+    "Akrynix Labs is a technology and systems engineering lab designing secure, reliable digital systems across web and cloud, with AI used responsibly.",
   icons: {
     icon: [
       { url: "/favicon.ico" },
@@ -28,7 +28,7 @@ export const metadata = {
   },
   openGraph: {
     title: "Akrynix Labs",
-    description: "A technology and systems engineering lab designing scalable digital systems.",
+    description: "A technology and systems engineering lab building secure, reliable systems and responsible AI.",
     type: "website"
   },
 };
