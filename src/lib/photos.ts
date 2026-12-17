@@ -57,6 +57,14 @@ export const photos = {
     id: "1522071820081-009f0129c71c",
     alt: "A team working on laptops around a shared wooden table",
   },
+  soldering: {
+    id: "1563770660941-20978e870e26",
+    alt: "Hands soldering components onto a circuit board",
+  },
+  longTable: {
+    id: "1553028826-f4804a6dba3b",
+    alt: "People working on laptops along a long shared table in a bright office",
+  },
   whiteboard: {
     id: "1532619675605-1ede6c2ed2b0",
     alt: "Two people sketching a system on a whiteboard, one holding a laptop",

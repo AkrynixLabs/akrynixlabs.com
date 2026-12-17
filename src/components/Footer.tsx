@@ -14,7 +14,7 @@ export default function Footer() {
               Akrynix Labs
             </p>
             <p className="mt-5 max-w-md text-white/70">
-              A technology and systems engineering lab building reliable, scalable, long-lived digital systems.
+              A technology and systems engineering lab building secure, reliable digital systems, with AI used responsibly.
             </p>
             <p className="mt-4 text-sm text-white/70">
               <a className="hover:text-lime transition" href="mailto:contact@akrynixlabs.com">
@@ -28,32 +28,32 @@ export default function Footer() {
               Company
             </p>
             <div className="mt-4 flex flex-col gap-3 text-sm text-white/70">
-              <Link className="hover:text-lime transition" href="/about">
+              <Link className="hover:text-lime transition" href="/#about">
                 About
-              </Link>
-              <Link className="hover:text-lime transition" href="/approach">
-                Approach
               </Link>
               <Link className="hover:text-lime transition" href="/capabilities">
                 Capabilities
+              </Link>
+              <Link className="hover:text-lime transition" href="/products">
+                Products
+              </Link>
+              <Link className="hover:text-lime transition" href="/careers">
+                Careers
               </Link>
             </div>
           </div>
 
           <div>
             <p className="font-semibold text-white">
-              Connect
+              Work with us
             </p>
             <div className="mt-4 flex flex-col gap-3 text-sm text-white/70">
               <Link className="hover:text-lime transition" href="/contact">
-                Contact
+                Start a project
               </Link>
-              <a className="hover:text-lime transition" href="mailto:contact@akrynixlabs.com">
-                Email
-              </a>
-              <a className="hover:text-lime transition" href="https://www.linkedin.com/company/akrynixlabs" target="_blank" rel="noopener noreferrer">
-                LinkedIn
-              </a>
+              <Link className="hover:text-lime transition" href="/capabilities#approach">
+                How we work
+              </Link>
             </div>
           </div>
         </div>
