@@ -1,10 +1,14 @@
 import "./globals.css";
-import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 
-const inter = Inter({
-  subsets: ["latin"],
+// Bundled so builds never depend on Google Fonts being reachable.
+// One family for everything, headings included.
+const outfit = localFont({
+  src: "../fonts/Outfit.woff2",
+  weight: "100 900",
   display: "swap",
+  variable: "--font-outfit",
 });
 
 export const metadata = {
@@ -35,8 +39,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <body className={`${inter.className} bg-white text-neutral-900 antialiased`}>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={outfit.variable}
+    >
+      <body className="font-sans antialiased">
         {children}
         <Analytics />
       </body>

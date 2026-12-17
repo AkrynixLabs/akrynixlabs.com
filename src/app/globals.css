@@ -1,22 +1,111 @@
 @import "tailwindcss";
 
-:root {
-  --background: 255 255 255;
-  --foreground: 23 23 23;
+@theme inline {
+  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: 10 10 10;
-    --foreground: 237 237 237;
+@theme {
+  --color-ink: #0e120c;
+  --color-ink-soft: #1a2116;
+  --color-paper: #f6f7f1;
+  --color-line: #dde1d3;
+  --color-body: #4b5345;
+  --color-lime: #a9e05f;
+  --color-lime-bright: #bdec7c;
+  --color-moss: #35691f;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-moss);
+    outline-offset: 3px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: var(--color-lime);
   }
 }
 
-html, body {
-  height: 100%;
+@layer components {
+  .display {
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+
+  /* Dark hero surface: green light falling from the logo side */
+  .hero-surface {
+    background:
+      radial-gradient(60% 90% at 88% 30%, rgb(98 148 48 / 0.42), transparent 70%),
+      linear-gradient(112deg, #0b0e09 0%, #131a0f 48%, #22301a 100%);
+  }
+
+  /* Keeps text readable over the home photos while their people stay visible */
+  .hero-shade {
+    background:
+      linear-gradient(to top, rgb(11 14 9 / 0.9) 0%, rgb(11 14 9 / 0.45) 45%, rgb(11 14 9 / 0.25) 100%),
+      linear-gradient(to right, rgb(11 14 9 / 0.7) 0%, rgb(11 14 9 / 0.2) 65%, transparent 100%);
+  }
+
+  @media (width < 48rem) {
+    .hero-shade {
+      background: linear-gradient(to top, rgb(11 14 9 / 0.96) 0%, rgb(11 14 9 / 0.8) 50%, rgb(11 14 9 / 0.3) 100%);
+    }
+  }
+
+  /* Fills over the time a hero slide is shown; its end moves the slider on */
+  .hero-progress {
+    animation: hero-progress 7s linear both;
+  }
+
+  /* Slow drift on the active hero photo */
+  .slow-zoom {
+    animation: slow-zoom 9s ease-out both;
+  }
+
+  .rise {
+    animation: rise 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  }
 }
 
-body {
-  background: linear-gradient(to bottom, #ffffff 0%, #fafafa 60%, #ffffff 100%);
-  color: rgb(var(--foreground));
+@keyframes rise {
+  from {
+    transform: translateY(24px);
+  }
+}
+
+@keyframes hero-progress {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes slow-zoom {
+  from {
+    transform: scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .rise,
+  .slow-zoom {
+    animation: none;
+  }
 }

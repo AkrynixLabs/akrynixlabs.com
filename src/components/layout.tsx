@@ -3,7 +3,7 @@ import Footer from "./Footer";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen bg-white text-neutral-900">
+    <div className="min-h-screen">
       <Navigation />
       <main>{children}</main>
       <Footer />
