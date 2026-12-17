@@ -1,8 +1,10 @@
 import type { MetadataRoute } from "next";
 
-export default function sitemap():MetadataRoute.Sitemap {
-    return [
-        { url: "https://akrynixlabs.com", lastModified: new Date() },
-        { url: "https://akrynixlabs.com/contact", lastModified: new Date() },
-    ];
+const routes = ["", "/about", "/capabilities", "/approach", "/contact"];
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  return routes.map((route) => ({
+    url: `https://akrynixlabs.com${route}`,
+    lastModified: new Date(),
+  }));
 }

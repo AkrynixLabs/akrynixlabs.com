@@ -4,10 +4,10 @@ import Container from "./Container";
 type Tone = "light" | "muted" | "dark";
 
 const toneClasses: Record<Tone, string> = {
-  light: "bg-white text-neutral-900",
-  muted: "bg-neutral-50 text-neutral-900",
+  light: "bg-white text-ink",
+  muted: "bg-paper text-ink",
   dark:
-    "bg-neutral-950 text-white border-y border-neutral-900/60",
+    "on-dark bg-ink text-white",
 };
 
 export default function Section({
@@ -24,7 +24,7 @@ export default function Section({
   id?: string;
 }) {
   return (
-    <section id={id} className={cn("py-24", toneClasses[tone], className)}>
+    <section id={id} className={cn("py-20 md:py-28", toneClasses[tone], className)}>
       <Container className={containerClassName}>{children}</Container>
     </section>
   );

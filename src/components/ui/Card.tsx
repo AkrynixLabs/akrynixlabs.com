@@ -1,31 +1,32 @@
 import { cn } from "@/lib/cn";
 
 export default function Card({
+  id,
   title,
   desc,
   children,
   tone = "light",
   className,
 }: {
+  id?: string;
   title?: string;
   desc?: string;
   children?: React.ReactNode;
   tone?: "light" | "dark";
   className?: string;
 }) {
-  const base =
-    "rounded-2xl border p-6 transition";
-
-  const toneClass =
-    tone === "dark"
-      ? "border-neutral-800 bg-neutral-900/40 hover:bg-neutral-900/60"
-      : "border-neutral-200 bg-white hover:bg-neutral-50";
-
   return (
-    <div className={cn(base, toneClass, className)}>
-      {title && <h3 className="text-lg font-semibold tracking-tight">{title}</h3>}
+    <div
+      id={id}
+      className={cn(
+        "rounded-lg border p-7 md:p-8",
+        tone === "dark" ? "border-white/15 bg-white/5" : "border-line bg-white",
+        className
+      )}
+    >
+      {title && <h3 className="display text-2xl md:text-3xl">{title}</h3>}
       {desc && (
-        <p className={cn("mt-2 text-sm leading-relaxed", tone === "dark" ? "text-neutral-300" : "text-neutral-600")}>
+        <p className={cn("mt-4 leading-relaxed", tone === "dark" ? "text-white/75" : "text-body")}>
           {desc}
         </p>
       )}

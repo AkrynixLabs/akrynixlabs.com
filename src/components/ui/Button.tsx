@@ -1,6 +1,13 @@
 import { cn } from "@/lib/cn";
 
-type Variant = "primary" | "secondary" | "ghost";
+type Variant = "primary" | "accent" | "secondary" | "outline-light";
+
+const variants: Record<Variant, string> = {
+  primary: "bg-ink text-white hover:bg-ink-soft",
+  accent: "bg-lime text-ink hover:bg-lime-bright",
+  secondary: "border border-ink/30 text-ink hover:border-ink hover:bg-ink/5",
+  "outline-light": "border border-white/45 text-white hover:border-white hover:bg-white/10",
+};
 
 export default function Button({
   children,
@@ -11,17 +18,15 @@ export default function Button({
   className?: string;
   variant?: Variant;
 }) {
-  const base =
-    "inline-flex items-center justify-center rounded-xl px-5 py-3 text-sm font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
-
-  const variants: Record<Variant, string> = {
-    primary:
-      "bg-neutral-900 text-white hover:bg-neutral-800 focus-visible:outline-neutral-900",
-    secondary:
-      "border border-neutral-300 bg-white text-neutral-900 hover:bg-neutral-50 focus-visible:outline-neutral-900",
-    ghost:
-      "text-neutral-900 hover:bg-neutral-100 focus-visible:outline-neutral-900",
-  };
-
-  return <span className={cn(base, variants[variant], className)}>{children}</span>;
+  return (
+    <span
+      className={cn(
+        "inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-md px-6 py-3 font-semibold transition-colors",
+        variants[variant],
+        className
+      )}
+    >
+      {children}
+    </span>
+  );
 }

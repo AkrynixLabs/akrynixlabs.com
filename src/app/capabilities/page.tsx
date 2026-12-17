@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
+import CallToAction from "@/components/CallToAction";
 import Layout from "@/components/layout";
+import Photo from "@/components/Photo";
+import { cn } from "@/lib/cn";
+import type { CapabilityId } from "@/lib/photos";
 import Link from "next/link";
 
 import Section from "@/components/ui/Section";
-import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
-import Stat from "@/components/ui/Stat";
-import Card from "@/components/ui/Card";
+import Container from "@/components/ui/Container";
+import Eyebrow from "@/components/ui/Eyebrow";
 import Mini from "@/components/ui/Mini";
 import BulletList from "@/components/ui/BulletList";
 
@@ -16,9 +19,14 @@ export const metadata: Metadata = {
     "Explore Akrynix Labs’ engineering capabilities across web platforms, cloud infrastructure, DevOps, and systems architecture.",
 };
 
-const capabilityAreas = [
+const capabilityAreas: {
+  id: CapabilityId;
+  title: string;
+  desc: string;
+  bullets: string[];
+}[] = [
   {
-    title: "Web Platforms",
+    title: "Web platforms",
     desc:
       "Product-grade web systems: marketing sites, dashboards, portals, internal tools, and APIs built for performance and long-term maintainability.",
     bullets: [
@@ -27,10 +35,10 @@ const capabilityAreas = [
       "Internal tools, admin panels, and data-driven UIs",
       "API integration and secure auth patterns",
     ],
-    tag: "Web",
+    id: "web",
   },
   {
-    title: "Systems Architecture",
+    title: "Systems architecture",
     desc:
       "Clear boundaries, pragmatic patterns, and scalable foundations that reduce rewrite cycles and improve long-term velocity.",
     bullets: [
@@ -39,10 +47,10 @@ const capabilityAreas = [
       "Scalability + reliability tradeoffs made explicit",
       "Documentation and decision records (ADR-style)",
     ],
-    tag: "Architecture",
+    id: "architecture",
   },
   {
-    title: "Cloud Infrastructure & DevOps",
+    title: "Cloud infrastructure & DevOps",
     desc:
       "Reliable deployments and operable systems: CI/CD, observability, secure infrastructure, and production readiness.",
     bullets: [
@@ -51,7 +59,7 @@ const capabilityAreas = [
       "Monitoring, logging, and alerting setup",
       "Security-first practices (least privilege, secrets)",
     ],
-    tag: "Cloud",
+    id: "cloud",
   },
   // {
   //   title: "AI Integration",
@@ -66,7 +74,7 @@ const capabilityAreas = [
   //   tag: "AI",
   // },
   {
-    title: "Operational Systems",
+    title: "Operational systems",
     desc:
       "Systems that run smoothly in production: reliability practices, incident readiness, and continuous improvement loops.",
     bullets: [
@@ -75,10 +83,10 @@ const capabilityAreas = [
       "Post-launch iteration plan based on metrics",
       "Stability improvements without slowing delivery",
     ],
-    tag: "Ops",
+    id: "operations",
   },
   {
-    title: "Technical Consulting",
+    title: "Technical consulting",
     desc:
       "High-signal guidance to help teams move faster with fewer mistakes, architecture, code quality, and delivery strategy.",
     bullets: [
@@ -87,19 +95,19 @@ const capabilityAreas = [
       "Security and compliance alignment support",
       "Team process improvements (pragmatic, not heavy)",
     ],
-    tag: "Advisory",
+    id: "consulting",
   },
 ];
 
 const engagementModels = [
   {
-    title: "System Review",
+    title: "System review",
     desc:
-      "A focused assessment of architecture, code quality, deployment, and reliability—plus a clear improvement plan.",
+      "A focused assessment of architecture, code quality, deployment, and reliability, plus a clear improvement plan.",
     bullets: ["1–2 weeks", "Findings + recommendations", "Priority roadmap"],
   },
   {
-    title: "Build Partnership",
+    title: "Build partnership",
     desc:
       "We design and implement a system with you: milestones, quality checks, and production readiness from day one.",
     bullets: ["Milestone-based delivery", "Weekly updates", "Production-grade handoff"],
@@ -115,90 +123,99 @@ const engagementModels = [
 export default function Capabilities() {
   return (
     <Layout>
-      {/* Header (muted surface) */}
-      <Section tone="muted">
-        <div className="max-w-3xl">
-          <Badge>Capabilities • Systems Partner</Badge>
-
-          <h1 className="mt-6 text-4xl font-semibold tracking-tight md:text-5xl">
-            Engineering capabilities for reliable, scalable systems
-          </h1>
-
-          <p className="mt-6 text-lg text-neutral-600">
-            Akrynix Labs operates as a systems partner designing, building, and
-            improving digital systems that stay maintainable as they grow.
-          </p>
-
-          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-            <Link href="/contact">
-              <Button>Discuss a system</Button>
-            </Link>
-            <Link href="/approach">
-              <Button variant="secondary">See our approach</Button>
+      {/* Opening: the page index is the hero */}
+      <section className="on-dark bg-ink pb-16 pt-36 text-white md:pb-24 md:pt-44">
+        <Container className="grid gap-14 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
+          <div className="flex flex-col">
+            <Eyebrow tone="dark">Capabilities</Eyebrow>
+            <h1 className="display text-5xl md:text-6xl xl:text-7xl">
+              What we can build and run for you
+            </h1>
+            <p className="mt-7 max-w-md text-lg leading-relaxed text-white/75">
+              We combine engineering execution with operational thinking, so the
+              system works in production, not just in development.
+            </p>
+            <Link href="/contact" className="mt-9 self-start rounded-md">
+              <Button variant="accent">Discuss a system</Button>
             </Link>
           </div>
-        </div>
+          <nav aria-label="Capabilities on this page">
+            <ul className="border-t border-white/20">
+              {capabilityAreas.map((c) => (
+                <li key={c.id} className="border-b border-white/20">
+                  <a
+                    href={`#${c.id}`}
+                    className="group flex items-center justify-between gap-4 py-5 transition-colors hover:text-lime"
+                  >
+                    <span className="display text-3xl md:text-4xl">{c.title}</span>
+                    <svg
+                      viewBox="0 0 24 24"
+                      className="h-6 w-6 flex-none text-lime transition-transform group-hover:translate-y-1"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M12 4v16M5 13l7 7 7-7" />
+                    </svg>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </Container>
+      </section>
 
-        <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-4">
-          <Stat label="Delivery" value="Milestone-based" />
-          <Stat label="Build" value="Product-grade" />
-          <Stat label="Focus" value="Reliability" />
-          <Stat label="Scale" value="Cloud-ready" />
-        </div>
-      </Section>
+      {/* Capability areas: edge-to-edge rows, sides alternating */}
+      {capabilityAreas.map((c, i) => (
+        <section
+          key={c.id}
+          id={c.id}
+          className="grid scroll-mt-0 bg-white even:bg-paper lg:min-h-[38rem] lg:grid-cols-2"
+        >
+          <Photo
+            name={c.id}
+            sizes="(min-width: 1024px) 65vw, 130vw"
+            className={cn("aspect-[3/2] lg:aspect-auto", i % 2 === 1 && "lg:order-2")}
+          />
+          <div className="flex flex-col justify-center px-6 py-14 md:px-14 lg:py-24 xl:px-20">
+            <Eyebrow>{`0${i + 1} / 0${capabilityAreas.length}`}</Eyebrow>
+            <h2 className="display text-4xl md:text-5xl">{c.title}</h2>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-body">{c.desc}</p>
+            <BulletList items={c.bullets} />
+          </div>
+        </section>
+      ))}
 
-      {/* Capability areas (light surface) */}
-      <Section>
-        <div className="max-w-3xl">
-          <h2 className="text-2xl font-semibold tracking-tight">Capability areas</h2>
-          <p className="mt-3 text-neutral-600">
-            We combine engineering execution with operational thinking so the system
-            works in production, not just in development.
-          </p>
-        </div>
-
-        <div className="mt-10 grid gap-4 md:grid-cols-2">
-          {capabilityAreas.map((c) => (
-            <Card key={c.title} title={c.title} desc={c.desc}>
-              <div className="mt-4">
-                <span className="inline-flex rounded-full border border-neutral-200 bg-neutral-50 px-3 py-1 text-xs text-neutral-700">
-                  {c.tag}
-                </span>
-                <BulletList items={c.bullets} />
-              </div>
-            </Card>
-          ))}
-        </div>
-      </Section>
-
-      {/* Engagement models (dark surface) */}
+      {/* Engagement models */}
       <Section tone="dark">
-        <div className="max-w-3xl">
-          <Badge tone="dark">Engagement • Delivery models</Badge>
-          <h2 className="mt-6 text-3xl font-semibold tracking-tight">Engagement models</h2>
-          <p className="mt-3 text-neutral-300">
-            Choose the model that matches your stage: validate, build, or improve.
-          </p>
-        </div>
-
-        <div className="mt-10 grid gap-4 md:grid-cols-3">
+        <Eyebrow tone="dark">Engagement models</Eyebrow>
+        <h2 className="display text-4xl md:text-5xl">
+          Pick the model that fits your stage
+        </h2>
+        <div className="mt-14 grid gap-12 md:grid-cols-3 md:gap-0 md:divide-x md:divide-white/20">
           {engagementModels.map((e) => (
-            <Card key={e.title} tone="dark" title={e.title} desc={e.desc}>
+            <div key={e.title} className="md:px-8 md:first:pl-0 md:last:pr-0">
+              <h3 className="display text-2xl md:text-3xl">{e.title}</h3>
+              <p className="mt-4 leading-relaxed text-white/75">{e.desc}</p>
               <BulletList items={e.bullets} tone="dark" />
-            </Card>
+            </div>
           ))}
         </div>
       </Section>
 
       {/* What you can expect (muted surface) */}
-      <Section tone="muted">
-        <div className="max-w-3xl">
-          <h2 className="text-2xl font-semibold tracking-tight">What you can expect</h2>
-          <p className="mt-3 text-neutral-600">
-            We keep things calm, measurable, and maintainable—like strong engineering teams do.
+      <Section>
+        <div>
+          <Eyebrow>Our promise</Eyebrow>
+          <h2 className="display text-4xl md:text-5xl">What you can expect</h2>
+          <p className="mt-5 text-lg leading-relaxed text-body">
+            We keep things calm, measurable, and maintainable.
           </p>
 
-          <div className="mt-10 grid gap-4 md:grid-cols-2">
+          <div className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             <Mini title="Clear scope & milestones" desc="We define what done means and ship in measurable increments." />
             <Mini title="Documentation that helps" desc="Notes, decisions, and runbooks that reduce future confusion." />
             <Mini title="Production readiness" desc="Performance, reliability, and security are treated as core requirements." />
@@ -207,26 +224,18 @@ export default function Capabilities() {
         </div>
       </Section>
 
-      {/* CTA (light surface) */}
-      <Section>
-        <div className="rounded-3xl border border-neutral-200 bg-neutral-50 p-10 md:p-14">
-          <h2 className="text-3xl font-semibold tracking-tight text-neutral-900">
-            Want us to review or build your system?
-          </h2>
-          <p className="mt-3 max-w-2xl text-neutral-600">
-            Share the goal and constraints. We’ll propose a simple, scalable approach and a clear delivery plan.
-          </p>
-
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link href="/contact">
-              <Button>Contact Akrynix Labs</Button>
-            </Link>
-            <Link href="/about">
-              <Button variant="secondary">Learn more</Button>
-            </Link>
-          </div>
-        </div>
-      </Section>
+      {/* CTA */}
+      <CallToAction
+        title="Want us to review or build your system?"
+        desc="Share the goal and constraints. We’ll propose a simple, scalable approach and a clear delivery plan."
+      >
+        <Link href="/contact" className="rounded-md">
+          <Button>Contact Akrynix Labs</Button>
+        </Link>
+        <Link href="/about" className="rounded-md">
+          <Button variant="secondary">Learn more</Button>
+        </Link>
+      </CallToAction>
     </Layout>
   );
 }

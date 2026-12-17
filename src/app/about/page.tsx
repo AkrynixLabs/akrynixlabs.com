@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import Layout from "@/components/layout";
 import Link from "next/link";
 
-import Section from "@/components/ui/Section";
-import Badge from "@/components/ui/Badge";
+import Layout from "@/components/layout";
+import Photo from "@/components/Photo";
 import Button from "@/components/ui/Button";
-import Card from "@/components/ui/Card";
+import Container from "@/components/ui/Container";
+import Eyebrow from "@/components/ui/Eyebrow";
 import Mini from "@/components/ui/Mini";
+import Section from "@/components/ui/Section";
 
 export const metadata: Metadata = {
   title: "About",
@@ -25,7 +26,7 @@ const principles = [
   },
   {
     title: "Reliability is engineered",
-    desc: "Performance, observability, and operational readiness are part of the build—not after.",
+    desc: "Performance, observability, and operational readiness are part of the build, not an afterthought.",
   },
   {
     title: "Build for change",
@@ -36,83 +37,86 @@ const principles = [
 export default function About() {
   return (
     <Layout>
-      {/* Header (muted) */}
-      <Section tone="muted">
-        <div className="max-w-3xl">
-          <Badge>About • Akrynix Labs</Badge>
-
-          <h1 className="mt-6 text-4xl font-semibold tracking-tight md:text-5xl">
-            A lab for building long-lived digital systems
+      {/* Opening: type first, then one wide photo that runs into the dark band */}
+      <section className="bg-paper pt-40 md:pt-48">
+        <Container>
+          <Eyebrow className="justify-center">About Akrynix Labs</Eyebrow>
+          <h1 className="display rise mx-auto max-w-5xl text-center text-5xl md:text-6xl xl:text-7xl">
+            We build systems that outlive the launch.
           </h1>
-
-          <p className="mt-6 text-lg text-neutral-600">
-            Akrynix Labs operates as a systems partner designing, building, and improving
-            digital systems across web, and cloud. We prioritize reliability, maintainability,
-            and engineering outcomes that hold up over time.
+          <p className="mx-auto mt-8 max-w-2xl text-center text-lg leading-relaxed text-body md:text-xl md:leading-relaxed">
+            Akrynix Labs operates as a systems partner, designing, building, and
+            improving digital systems across web and cloud.
           </p>
-
-          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-            <Link href="/capabilities">
-              <Button>Explore capabilities</Button>
-            </Link>
-            <Link href="/contact">
-              <Button variant="secondary">Contact Akrynix Labs</Button>
-            </Link>
-          </div>
+        </Container>
+        <div className="mt-14 bg-linear-to-b from-paper from-50% to-ink to-50% md:mt-20">
+          <Container>
+            <Photo
+              name="teamTable"
+              priority
+              sizes="(min-width: 1280px) 77rem, 130vw"
+              position="object-[50%_45%]"
+              className="aspect-[4/3] rounded-lg md:aspect-[2/1]"
+            />
+          </Container>
         </div>
-      </Section>
+      </section>
 
-      {/* Principles (light) */}
-      <Section>
-        <div className="max-w-3xl">
-          <h2 className="text-2xl font-semibold tracking-tight">Principles</h2>
-          <p className="mt-3 text-neutral-600">
-            Simple, durable engineering practices that reduce risk and increase long-term velocity.
-          </p>
-        </div>
-
-        <div className="mt-10 grid gap-4 md:grid-cols-2">
-          {principles.map((p) => (
-            <Card key={p.title} title={p.title} desc={p.desc} />
-          ))}
-        </div>
-      </Section>
-
-      {/* What we optimize for (dark) */}
-      <Section tone="dark">
-        <div className="max-w-3xl">
-          <Badge tone="dark">Outcomes • Engineering quality</Badge>
-          <h2 className="mt-6 text-3xl font-semibold tracking-tight">What we optimize for</h2>
-          <p className="mt-3 text-neutral-300">
-            We build and improve systems with production reality in mind.
-          </p>
-
-          <div className="mt-10 grid gap-4 md:grid-cols-2">
+      {/* What we optimize for */}
+      <section className="on-dark bg-ink pb-20 pt-16 text-white md:pb-28 md:pt-20">
+        <Container>
+          <Eyebrow tone="dark">Our priorities</Eyebrow>
+          <h2 className="display max-w-3xl text-4xl md:text-5xl">
+            What we optimize for
+          </h2>
+          <div className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             <Mini tone="dark" title="Maintainability" desc="Clean boundaries, readable code, and docs that prevent future confusion." />
             <Mini tone="dark" title="Scalability" desc="Foundations that support growth in users, data, and features without rewrites." />
             <Mini tone="dark" title="Reliability" desc="Monitoring, performance, and incident readiness as first-class requirements." />
             <Mini tone="dark" title="Delivery velocity" desc="Pragmatic decisions that keep teams shipping without accumulating chaos." />
           </div>
+        </Container>
+      </section>
+
+      {/* Principles: heading stays in view beside the list */}
+      <Section>
+        <div className="grid gap-12 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
+          <div className="lg:sticky lg:top-32 lg:self-start">
+            <Eyebrow>Principles</Eyebrow>
+            <h2 className="display text-4xl md:text-5xl">
+              The principles we work by
+            </h2>
+            <p className="mt-6 max-w-md text-lg leading-relaxed text-body">
+              Simple, durable engineering practices that reduce risk and
+              increase long-term velocity.
+            </p>
+          </div>
+          <dl className="divide-y divide-line border-y border-line">
+            {principles.map((p) => (
+              <div key={p.title} className="py-9 md:py-11">
+                <dt className="display text-3xl md:text-4xl">{p.title}</dt>
+                <dd className="mt-4 max-w-xl text-lg leading-relaxed text-body">{p.desc}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </Section>
 
-      {/* CTA (light) */}
-      <Section>
-        <div className="rounded-3xl border border-neutral-200 bg-neutral-50 p-10 md:p-14">
-          <h2 className="text-3xl font-semibold tracking-tight text-neutral-900">
-            Let’s work as systems partners
-          </h2>
-          <p className="mt-3 max-w-2xl text-neutral-600">
-            Whether you’re building new or stabilizing an existing system, we can help you plan, execute, and ship
-            with production-grade discipline.
+      {/* Closing */}
+      <Section tone="muted">
+        <div className="mx-auto max-w-3xl text-center">
+          <Eyebrow className="justify-center">Work with us</Eyebrow>
+          <h2 className="display text-4xl md:text-5xl">Let’s work as systems partners</h2>
+          <p className="mt-6 text-lg leading-relaxed text-body">
+            Whether you’re building new or stabilizing an existing system, we can
+            help you plan, execute, and ship with production-grade discipline.
           </p>
-
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link href="/contact">
+          <div className="mt-9 flex flex-wrap justify-center gap-3">
+            <Link href="/contact" className="rounded-md">
               <Button>Start a conversation</Button>
             </Link>
-            <Link href="/approach">
-              <Button variant="secondary">See our approach</Button>
+            <Link href="/capabilities" className="rounded-md">
+              <Button variant="secondary">Explore capabilities</Button>
             </Link>
           </div>
         </div>

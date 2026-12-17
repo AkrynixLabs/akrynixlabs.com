@@ -115,8 +115,8 @@ public/
 
 Akrynix Labs follows a **restraint‑based design system**:
 
-* Minimal color palette
-* Neutral typography
+* Near-black, off-white, and the logo green (tokens in `src/app/globals.css`)
+* One typeface throughout: Outfit, bundled in `src/fonts`
 * Clear hierarchy
 * High whitespace usage
 * Calm visual language
